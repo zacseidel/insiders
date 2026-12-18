@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Insider Buying Report — Dec 11 – Dec 18, 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; color: #212121; background: #FAFAFA; line-height: 1.5; }
+  a { color: #1565C0; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .page-wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+
+  .back-link { font-size: 13px; color: #666; margin-bottom: 20px; display: inline-block; }
+  .back-link::before { content: "← "; }
+
+  .page-header { border-bottom: 2px solid #1565C0; padding-bottom: 16px; margin-bottom: 24px; }
+  .page-header h1 { font-size: 22px; font-weight: 700; color: #0D47A1; letter-spacing: 0.03em; text-transform: uppercase; }
+  .page-header .meta { font-size: 13px; color: #666; margin-top: 4px; }
+
+  .summary-bar { display: flex; gap: 24px; flex-wrap: wrap; background: #fff; border: 1px solid #E0E0E0; border-radius: 6px; padding: 16px 20px; margin-bottom: 28px; }
+  .summary-stat { display: flex; flex-direction: column; }
+  .summary-stat .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #888; font-weight: 600; }
+  .summary-stat .value { font-size: 20px; font-weight: 700; color: #0D47A1; }
+
+  .section-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #555; margin-bottom: 14px; padding-bottom: 6px; border-bottom: 1px solid #E0E0E0; }
+
+  .card { background: #fff; border: 1px solid #E0E0E0; border-radius: 6px; padding: 20px; margin-bottom: 16px; }
+  .card.cluster { border-left: 3px solid #F44336; }
+  .card-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+  .score-badge { background: #0D47A1; color: #fff; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 3px; white-space: nowrap; flex-shrink: 0; }
+  .cluster-badge { background: #F44336; color: #fff; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 3px; white-space: nowrap; flex-shrink: 0; }
+  .card-title { flex: 1; }
+  .card-title .ticker { font-size: 18px; font-weight: 700; color: #0D47A1; }
+  .card-title .company-name { font-size: 14px; color: #555; }
+
+  .tx-rows { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+  .tx-row { display: flex; gap: 20px; flex-wrap: wrap; font-size: 13px; background: #F8F8F8; border-radius: 4px; padding: 8px 12px; }
+  .tx-row .insider { font-weight: 600; color: #212121; }
+  .tx-row .title-tag { color: #666; font-size: 12px; }
+  .tx-row .amount { color: #1B5E20; font-weight: 600; }
+  .tx-row .pct { color: #E65100; font-size: 12px; }
+  .tx-row .filing-link { margin-left: auto; font-size: 12px; color: #888; }
+
+  .price-context { font-size: 12px; color: #555; background: #F5F5F5; border-radius: 4px; padding: 6px 10px; margin-bottom: 12px; display: inline-block; }
+
+  .company-desc { font-size: 13px; color: #424242; line-height: 1.6; margin-bottom: 12px; }
+
+  .news-list { margin-bottom: 14px; }
+  .news-list .news-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #888; margin-bottom: 6px; }
+  .news-list ul { list-style: none; }
+  .news-list li { font-size: 13px; padding: 4px 0; border-bottom: 1px solid #F0F0F0; }
+  .news-list li:last-child { border-bottom: none; }
+  .news-list .news-meta { font-size: 11px; color: #999; margin-left: 8px; }
+
+  .chart-wrap { margin-top: 14px; }
+  .chart-wrap img { width: 100%; max-width: 100%; border-radius: 4px; border: 1px solid #E0E0E0; }
+  .chart-placeholder { background: #F5F5F5; border: 1px dashed #CCC; border-radius: 4px; padding: 20px; text-align: center; color: #999; font-size: 13px; }
+
+  .table-wrap { overflow-x: auto; margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #F5F5F5; color: #555; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; padding: 8px 10px; text-align: left; cursor: pointer; white-space: nowrap; border-bottom: 2px solid #E0E0E0; }
+  th:hover { background: #EEEEEE; }
+  th.sort-asc::after { content: " ▲"; }
+  th.sort-desc::after { content: " ▼"; }
+  td { padding: 7px 10px; border-bottom: 1px solid #F0F0F0; vertical-align: top; }
+  tr:hover td { background: #FAFAFA; }
+  .td-ticker { font-weight: 700; color: #0D47A1; }
+  .td-value { color: #1B5E20; font-weight: 600; }
+  .td-score { font-weight: 700; color: #0D47A1; }
+  .td-cluster { color: #F44336; font-weight: 600; }
+
+  .section-gap { margin-bottom: 40px; }
+  .no-data { color: #999; font-size: 13px; padding: 20px 0; }
+
+  @media (max-width: 640px) {
+    .summary-bar { gap: 16px; }
+    .summary-stat .value { font-size: 16px; }
+    .card { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <a href="../../index.html" class="back-link">Back to Archive</a>
+
+  <div class="page-header">
+    <h1>Insider Buying Report</h1>
+    <div class="meta">
+      Dec 11 – Dec 18, 2026 &nbsp;·&nbsp; Updated Fri Dec 18, 2026
+    </div>
+  </div>
+
+  <div class="summary-bar">
+    <div class="summary-stat">
+      <span class="label">Purchases</span>
+      <span class="value">17</span>
+    </div>
+    <div class="summary-stat">
+      <span class="label">Total Value</span>
+      <span class="value">$2.1M</span>
+    </div>
+    <div class="summary-stat">
+      <span class="label">Companies</span>
+      <span class="value">10</span>
+    </div>
+    <div class="summary-stat">
+      <span class="label">Cluster Buys</span>
+      <span class="value">3</span>
+    </div>
+  </div>
+
+  
+  
+  <div class="section-gap">
+    <div class="section-title">Cluster Buys — Multiple Insiders, Same Company</div>
+
+    <div class="table-wrap" style="margin-bottom:20px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Ticker</th>
+            <th>Company</th>
+            <th style="text-align:right">Insiders</th>
+            <th style="text-align:right">Combined Value</th>
+            <th style="text-align:right">Score</th>
+            <th>Buyers</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td class="td-ticker"><a href="#cluster-SPTX">SPTX</a></td>
+            <td>Seaport Therapeutics, Inc.</td>
+            <td style="text-align:right"><span class="cluster-badge" style="font-size:11px;">4</span></td>
+            <td style="text-align:right" class="td-value">$800K</td>
+            <td style="text-align:right" class="td-score">18</td>
+            <td style="font-size:12px; color:#555;">General Counsel</td>
+          </tr>
+          
+          <tr>
+            <td class="td-ticker"><a href="#cluster-LIS">LIS</a></td>
+            <td>LIS Technologies Inc</td>
+            <td style="text-align:right"><span class="cluster-badge" style="font-size:11px;">2</span></td>
+            <td style="text-align:right" class="td-value">$492K</td>
+            <td style="text-align:right" class="td-score">12</td>
+            <td style="font-size:12px; color:#555;">CEO and Chairman · President</td>
+          </tr>
+          
+          <tr>
+            <td class="td-ticker"><a href="#cluster-CMCL">CMCL</a></td>
+            <td>Caledonia Mining Corp Plc</td>
+            <td style="text-align:right"><span class="cluster-badge" style="font-size:11px;">2</span></td>
+            <td style="text-align:right" class="td-value">$281K</td>
+            <td style="text-align:right" class="td-score">9</td>
+            <td style="font-size:12px; color:#555;">General Counsel</td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+
+    
+    <div class="card cluster" id="cluster-SPTX">
+      <div class="card-header">
+        <span class="cluster-badge">4 INSIDERS</span>
+        <span class="score-badge">Score 18</span>
+        <div class="card-title">
+          <span class="ticker">SPTX</span>
+          <span class="company-name"> — Seaport Therapeutics, Inc.</span>
+        </div>
+        <div style="margin-left:auto; font-size:12px; color:#666;">Combined: <strong>$800K</strong></div>
+      </div>
+
+      <div class="tx-rows">
+        
+        <div class="tx-row">
+          <span class="insider">PETERSON SANDRA E</span>
+          <span class="title-tag">—</span>
+          <span class="amount">16,666 shares @ $18.00  ·  $300K</span>
+          
+          <a class="filing-link" href="https://www.sec.gov/Archives/edgar/data/1192752/000119312526502099/0001193125-26-502099-index.htm" target="_blank">SEC Filing ↗</a>
+        </div>
+        
+        <div class="tx-row">
+          <span class="insider">HOMBACH ROBERT J.</span>
+          <span class="title-tag">—</span>
+          <span class="amount">13,888 shares @ $18.00  ·  $250K</span>
+          
+          <a class="filing-link" href="https://www.sec.gov/Archives/edgar/data/1496182/000119312526502102/0001193125-26-502102-index.htm" target="_blank">SEC Filing ↗</a>
+        </div>
+        
+        <div class="tx-row">
+          <span class="insider">Gladstein Lana</span>
+          <span class="title-tag">General Counsel</span>
+          <span class="amount">11,111 shares @ $18.00  ·  $200K</span>
+          <span class="pct">+33.1% position</span>
+          <a class="filing-link" href="https://www.sec.gov/Archives/edgar/data/2127496/000119312526502097/0001193125-26-502097-index.htm" target="_blank">SEC Filing ↗</a>
+        </div>
+        
+        <div class="tx-row">
+          <span class="insider">Torres Denice</span>
+          <span class="title-tag">—</span>
+          <span class="amount">2,777 shares @ $18.00  ·  $50K</span>
+          <span class="pct">+55.5% position</span>
+          <a class="filing-link" href="https://www.sec.gov/Archives/edgar/data/1820278/000119312526502104/0001193125-26-502104-index.htm" target="_blank">SEC Filing ↗</a>
+        </div>
+        
+      </div>
+
+      
+
+      
+
+      
+
+      
+      <div class="chart-placeholder">Price chart unavailable</div>
+      
+    </div>
+    
+    <div class="card cluster" id="cluster-LIS">
+      <div class="card-header">
+        <span class="cluster-badge">2 INSIDERS</span>
+        <span class="score-badge">Score 12</span>
+        <div class="card-title">
+          <span class="ticker">LIS</span>
+          <span class="company-name"> — LIS Technologies Inc</span>
+        </div>
+        <div style="margin-left:auto; font-size:12px; color:#666;">Combined: <strong>$492K</strong></div>
+      </div>
+
+      <div class="tx-rows">
+        
+        <div class="tx-row">
+          <span class="insider">Yu Jiang</span>
+          <span class="title-tag">CEO and Chairman</span>
+          <span class="amount">41,000 shares @ $6.00  ·  $246K</span>
+          <span class="pct">+0.5% position</span>
+          <a class="filing-link" href="https://www.sec.gov/Archives/edgar/data/1999118/000149315226057296/0001493152-26-057296-index.htm" target="_blank">SEC Filing ↗</a>
+        </div>
+        
+        <div class="tx-row">
+          <span class="insider">Liebenberg Christo Johannes</span>
+          <span class="title-tag">President</span>
+          <span class="amount">41,000 shares @ $6.00  ·  $246K</span>
+          <span class="pct">+1.7% position</span>
+          <a class="filing-link" href="https://www.sec.gov/Archives/edgar/data/2162160/000149315226057295/0001493152-26-057295-index.htm" target="_blank">SEC Filing ↗</a>
+        </div>
+        
+      </div>
+
+      
+
+      
+
+      
+
+      
+      <div class="chart-placeholder">Price chart unavailable</div>
+      
+    </div>
+    
+    <div class="card cluster" id="cluster-CMCL">
+      <div class="card-header">
+        <span class="cluster-badge">2 INSIDERS</span>
+        <span class="score-badge">Score 9</span>
+        <div class="card-title">
+          <span class="ticker">CMCL</span>
+          <span class="company-name"> — Caledonia Mining Corp Plc</span>
+        </div>
+        <div style="margin-left:auto; font-size:12px; color:#666;">Combined: <strong>$281K</strong></div>
+      </div>
+
+      <div class="tx-rows">
+        
+        <div class="tx-row">
+          <span class="insider">Gapare Victor</span>
+          <span class="title-tag">—</span>
+          <span class="amount">14,494 shares @ $17.25  ·  $250K</span>
+          <span class="pct">+0.6% position</span>
+          <a class="filing-link" href="https://www.sec.gov/Archives/edgar/data/2118983/000211898326000003/0002118983-26-000003-index.htm" target="_blank">SEC Filing ↗</a>
+        </div>
+        
+        <div class="tx-row">
+          <span class="insider">Chester Adam David Mark</span>
+          <span class="title-tag">General Counsel</span>
+          <span class="amount">1,719 shares @ $18.20  ·  $31K</span>
+          <span class="pct">+5.9% position</span>
+          <a class="filing-link" href="https://www.sec.gov/Archives/edgar/data/2112450/000211245026000003/0002112450-26-000003-index.htm" target="_blank">SEC Filing ↗</a>
+        </div>
+        
+      </div>
+
+      
+
+      
+
+      
+
+      
+      <div class="chart-placeholder">Price chart unavailable</div>
+      
+    </div>
+    
+  </div>
+  
+
+  
+  
+  <div class="section-gap">
+    <div class="section-title">Top Individual Buys — by Score</div>
+
+    
+    <div class="card">
+      <div class="card-header">
+        <span class="score-badge">Score 4</span>
+        <div class="card-title">
+          <span class="ticker">PYPD</span>
+          <span class="company-name"> — PolyPid Ltd.</span>
+        </div>
+      </div>
+
+      <div class="tx-rows">
+        <div class="tx-row">
+          <span class="insider">Akselbrad Dikla Czaczkes</span>
+          <span class="title-tag">Chief Executive Officer</span>
+          <span class="amount">4,166 shares @ $3.67  ·  $15K</span>
+          <span class="pct">+446.0% position</span>
+          <a class="filing-link" href="https://www.sec.gov/Archives/edgar/data/2117249/000121390026130687/0001213900-26-130687-index.htm" target="_blank">SEC Filing ↗</a>
+        </div>
+      </div>
+
+      
+
+      
+
+      
+
+      
+      <div class="chart-placeholder">Price chart unavailable</div>
+      
+    </div>
+    
+    <div class="card">
+      <div class="card-header">
+        <span class="score-badge">Score 3</span>
+        <div class="card-title">
+          <span class="ticker">INVZ</span>
+          <span class="company-name"> — Innoviz Technologies Ltd.</span>
+        </div>
+      </div>
+
+      <div class="tx-rows">
+        <div class="tx-row">
+          <span class="insider">Luski Ido</span>
+          <span class="title-tag">Chief Operating Officer</span>
+          <span class="amount">8,300 shares @ $1.84  ·  $15K</span>
+          <span class="pct">+42.2% position</span>
+          <a class="filing-link" href="https://www.sec.gov/Archives/edgar/data/2087694/000117891326005781/0001178913-26-005781-index.htm" target="_blank">SEC Filing ↗</a>
+        </div>
+      </div>
+
+      
+
+      
+
+      
+
+      
+      <div class="chart-placeholder">Price chart unavailable</div>
+      
+    </div>
+    
+    <div class="card">
+      <div class="card-header">
+        <span class="score-badge">Score 2</span>
+        <div class="card-title">
+          <span class="ticker">BZUN</span>
+          <span class="company-name"> — Baozun Inc.</span>
+        </div>
+      </div>
+
+      <div class="tx-rows">
+        <div class="tx-row">
+          <span class="insider">Qiu Wenbin</span>
+          <span class="title-tag">Chief Executive Officer</span>
+          <span class="amount">6,250 shares @ $3.18  ·  $20K</span>
+          <span class="pct">+0.3% position</span>
+          <a class="filing-link" href="https://www.sec.gov/Archives/edgar/data/1975717/000110465926138835/0001104659-26-138835-index.htm" target="_blank">SEC Filing ↗</a>
+        </div>
+      </div>
+
+      
+
+      
+
+      
+
+      
+      <div class="chart-placeholder">Price chart unavailable</div>
+      
+    </div>
+    
+    <div class="card">
+      <div class="card-header">
+        <span class="score-badge">Score 2</span>
+        <div class="card-title">
+          <span class="ticker">BZUN</span>
+          <span class="company-name"> — Baozun Inc.</span>
+        </div>
+      </div>
+
+      <div class="tx-rows">
+        <div class="tx-row">
+          <span class="insider">Qiu Wenbin</span>
+          <span class="title-tag">Chief Executive Officer</span>
+          <span class="amount">6,200 shares @ $3.18  ·  $20K</span>
+          <span class="pct">+0.3% position</span>
+          <a class="filing-link" href="https://www.sec.gov/Archives/edgar/data/1975717/000110465926138835/0001104659-26-138835-index.htm" target="_blank">SEC Filing ↗</a>
+        </div>
+      </div>
+
+      
+
+      
+
+      
+
+      
+      <div class="chart-placeholder">Price chart unavailable</div>
+      
+    </div>
+    
+    <div class="card">
+      <div class="card-header">
+        <span class="score-badge">Score 1</span>
+        <div class="card-title">
+          <span class="ticker">ASYS</span>
+          <span class="company-name"> — AMTECH SYSTEMS INC</span>
+        </div>
+      </div>
+
+      <div class="tx-rows">
+        <div class="tx-row">
+          <span class="insider">Shechter Guy</span>
+          <span class="title-tag">President &amp; CEO</span>
+          <span class="amount">2,310 shares @ $12.98  ·  $30K</span>
+          <span class="pct">+43.2% position</span>
+          <a class="filing-link" href="https://www.sec.gov/Archives/edgar/data/2136935/000213693526000010/0002136935-26-000010-index.htm" target="_blank">SEC Filing ↗</a>
+        </div>
+      </div>
+
+      
+
+      
+
+      
+
+      
+      <div class="chart-placeholder">Price chart unavailable</div>
+      
+    </div>
+    
+    <div class="card">
+      <div class="card-header">
+        <span class="score-badge">Score 1</span>
+        <div class="card-title">
+          <span class="ticker">VDTA</span>
+          <span class="company-name"> — Vertical Data Inc.</span>
+        </div>
+      </div>
+
+      <div class="tx-rows">
+        <div class="tx-row">
+          <span class="insider">Soni Deven</span>
+          <span class="title-tag">Chairman, President and CEO</span>
+          <span class="amount">83,667 shares @ $3.00  ·  $251K</span>
+          <span class="pct">+3.1% position</span>
+          <a class="filing-link" href="https://www.sec.gov/Archives/edgar/data/2116336/000211633626000004/0002116336-26-000004-index.htm" target="_blank">SEC Filing ↗</a>
+        </div>
+      </div>
+
+      
+
+      
+
+      
+
+      
+      <div class="chart-placeholder">Price chart unavailable</div>
+      
+    </div>
+    
+    <div class="card">
+      <div class="card-header">
+        <span class="score-badge">Score 0</span>
+        <div class="card-title">
+          <span class="ticker">EQBK</span>
+          <span class="company-name"> — EQUITY BANCSHARES INC</span>
+        </div>
+      </div>
+
+      <div class="tx-rows">
+        <div class="tx-row">
+          <span class="insider">Rogerson Donald Scott</span>
+          <span class="title-tag">—</span>
+          <span class="amount">1,500 shares @ $41.41  ·  $62K</span>
+          <span class="pct">+14.8% position</span>
+          <a class="filing-link" href="https://www.sec.gov/Archives/edgar/data/2133000/000213300026000009/0002133000-26-000009-index.htm" target="_blank">SEC Filing ↗</a>
+        </div>
+      </div>
+
+      
+
+      
+
+      
+
+      
+      <div class="chart-placeholder">Price chart unavailable</div>
+      
+    </div>
+    
+    <div class="card">
+      <div class="card-header">
+        <span class="score-badge">Score 0</span>
+        <div class="card-title">
+          <span class="ticker">LND</span>
+          <span class="company-name"> — BrasilAgro - Brazilian Agricultural Real Estate Co</span>
+        </div>
+      </div>
+
+      <div class="tx-rows">
+        <div class="tx-row">
+          <span class="insider">Elsztain Alejandro Gustavo</span>
+          <span class="title-tag">—</span>
+          <span class="amount">13,713 shares @ $2.81  ·  $39K</span>
+          <span class="pct">+1.7% position</span>
+          <a class="filing-link" href="https://www.sec.gov/Archives/edgar/data/2119764/000211976426000063/0002119764-26-000063-index.htm" target="_blank">SEC Filing ↗</a>
+        </div>
+      </div>
+
+      
+
+      
+
+      
+
+      
+      <div class="chart-placeholder">Price chart unavailable</div>
+      
+    </div>
+    
+    <div class="card">
+      <div class="card-header">
+        <span class="score-badge">Score 0</span>
+        <div class="card-title">
+          <span class="ticker">LND</span>
+          <span class="company-name"> — BrasilAgro - Brazilian Agricultural Real Estate Co</span>
+        </div>
+      </div>
+
+      <div class="tx-rows">
+        <div class="tx-row">
+          <span class="insider">Elsztain Alejandro Gustavo</span>
+          <span class="title-tag">—</span>
+          <span class="amount">13,413 shares @ $2.81  ·  $38K</span>
+          <span class="pct">+1.7% position</span>
+          <a class="filing-link" href="https://www.sec.gov/Archives/edgar/data/2119764/000211976426000059/0002119764-26-000059-index.htm" target="_blank">SEC Filing ↗</a>
+        </div>
+      </div>
+
+      
+
+      
+
+      
+
+      
+      <div class="chart-placeholder">Price chart unavailable</div>
+      
+    </div>
+    
+  </div>
+  
+
+  
+  <div class="section-gap">
+    <div class="section-title">All Transactions (17)</div>
+    <div class="table-wrap">
+      <table id="tx-table">
+        <thead>
+          <tr>
+            <th onclick="sortTable(0)">Date</th>
+            <th onclick="sortTable(1)">Ticker</th>
+            <th onclick="sortTable(2)">Company</th>
+            <th onclick="sortTable(3)">Insider</th>
+            <th onclick="sortTable(4)">Title</th>
+            <th onclick="sortTable(5)" style="text-align:right">Shares</th>
+            <th onclick="sortTable(6)" style="text-align:right">Price</th>
+            <th onclick="sortTable(7)" style="text-align:right">Value</th>
+            <th onclick="sortTable(8)" style="text-align:right">% Incr</th>
+            <th onclick="sortTable(9)" style="text-align:right">Score</th>
+            <th>Filing</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td>2026-12-17</td>
+            <td class="td-ticker">LIS</td>
+            <td>LIS Technologies Inc</td>
+            <td>Yu Jiang</td>
+            <td>CEO and Chairman</td>
+            <td style="text-align:right">41,000</td>
+            <td style="text-align:right">$6.00</td>
+            <td style="text-align:right" class="td-value">$246K</td>
+            <td style="text-align:right">0.5%</td>
+            <td style="text-align:right" class="td-score">6</td>
+            <td><a href="https://www.sec.gov/Archives/edgar/data/1999118/000149315226057296/0001493152-26-057296-index.htm" target="_blank" title="SEC Filing">↗</a></td>
+          </tr>
+          
+          <tr>
+            <td>2026-12-17</td>
+            <td class="td-ticker">LIS</td>
+            <td>LIS Technologies Inc</td>
+            <td>Liebenberg Christo Johannes</td>
+            <td>President</td>
+            <td style="text-align:right">41,000</td>
+            <td style="text-align:right">$6.00</td>
+            <td style="text-align:right" class="td-value">$246K</td>
+            <td style="text-align:right">1.7%</td>
+            <td style="text-align:right" class="td-score">6</td>
+            <td><a href="https://www.sec.gov/Archives/edgar/data/2162160/000149315226057295/0001493152-26-057295-index.htm" target="_blank" title="SEC Filing">↗</a></td>
+          </tr>
+          
+          <tr>
+            <td>2026-05-04</td>
+            <td class="td-ticker">SPTX</td>
+            <td>Seaport Therapeutics, Inc.</td>
+            <td>Torres Denice</td>
+            <td>—</td>
+            <td style="text-align:right">2,777</td>
+            <td style="text-align:right">$18.00</td>
+            <td style="text-align:right" class="td-value">$50K</td>
+            <td style="text-align:right">55.5%</td>
+            <td style="text-align:right" class="td-score">5</td>
+            <td><a href="https://www.sec.gov/Archives/edgar/data/1820278/000119312526502104/0001193125-26-502104-index.htm" target="_blank" title="SEC Filing">↗</a></td>
+          </tr>
+          
+          <tr>
+            <td>2026-05-04</td>
+            <td class="td-ticker">SPTX</td>
+            <td>Seaport Therapeutics, Inc.</td>
+            <td>Gladstein Lana</td>
+            <td>General Counsel</td>
+            <td style="text-align:right">11,111</td>
+            <td style="text-align:right">$18.00</td>
+            <td style="text-align:right" class="td-value">$200K</td>
+            <td style="text-align:right">33.1%</td>
+            <td style="text-align:right" class="td-score">5</td>
+            <td><a href="https://www.sec.gov/Archives/edgar/data/2127496/000119312526502097/0001193125-26-502097-index.htm" target="_blank" title="SEC Filing">↗</a></td>
+          </tr>
+          
+          <tr>
+            <td>2026-12-16</td>
+            <td class="td-ticker">CMCL</td>
+            <td>Caledonia Mining Corp Plc</td>
+            <td>Gapare Victor</td>
+            <td>—</td>
+            <td style="text-align:right">14,494</td>
+            <td style="text-align:right">$17.25</td>
+            <td style="text-align:right" class="td-value">$250K</td>
+            <td style="text-align:right">0.6%</td>
+            <td style="text-align:right" class="td-score">5</td>
+            <td><a href="https://www.sec.gov/Archives/edgar/data/2118983/000211898326000003/0002118983-26-000003-index.htm" target="_blank" title="SEC Filing">↗</a></td>
+          </tr>
+          
+          <tr>
+            <td>2026-12-17</td>
+            <td class="td-ticker">PYPD</td>
+            <td>PolyPid Ltd.</td>
+            <td>Akselbrad Dikla Czaczkes</td>
+            <td>Chief Executive Officer</td>
+            <td style="text-align:right">4,166</td>
+            <td style="text-align:right">$3.67</td>
+            <td style="text-align:right" class="td-value">$15K</td>
+            <td style="text-align:right">446.0%</td>
+            <td style="text-align:right" class="td-score">4</td>
+            <td><a href="https://www.sec.gov/Archives/edgar/data/2117249/000121390026130687/0001213900-26-130687-index.htm" target="_blank" title="SEC Filing">↗</a></td>
+          </tr>
+          
+          <tr>
+            <td>2026-05-04</td>
+            <td class="td-ticker">SPTX</td>
+            <td>Seaport Therapeutics, Inc.</td>
+            <td>HOMBACH ROBERT J.</td>
+            <td>—</td>
+            <td style="text-align:right">13,888</td>
+            <td style="text-align:right">$18.00</td>
+            <td style="text-align:right" class="td-value">$250K</td>
+            <td style="text-align:right">—</td>
+            <td style="text-align:right" class="td-score">4</td>
+            <td><a href="https://www.sec.gov/Archives/edgar/data/1496182/000119312526502102/0001193125-26-502102-index.htm" target="_blank" title="SEC Filing">↗</a></td>
+          </tr>
+          
+          <tr>
+            <td>2026-05-04</td>
+            <td class="td-ticker">SPTX</td>
+            <td>Seaport Therapeutics, Inc.</td>
+            <td>PETERSON SANDRA E</td>
+            <td>—</td>
+            <td style="text-align:right">16,666</td>
+            <td style="text-align:right">$18.00</td>
+            <td style="text-align:right" class="td-value">$300K</td>
+            <td style="text-align:right">—</td>
+            <td style="text-align:right" class="td-score">4</td>
+            <td><a href="https://www.sec.gov/Archives/edgar/data/1192752/000119312526502099/0001193125-26-502099-index.htm" target="_blank" title="SEC Filing">↗</a></td>
+          </tr>
+          
+          <tr>
+            <td>2026-12-15</td>
+            <td class="td-ticker">CMCL</td>
+            <td>Caledonia Mining Corp Plc</td>
+            <td>Chester Adam David Mark</td>
+            <td>General Counsel</td>
+            <td style="text-align:right">1,719</td>
+            <td style="text-align:right">$18.20</td>
+            <td style="text-align:right" class="td-value">$31K</td>
+            <td style="text-align:right">5.9%</td>
+            <td style="text-align:right" class="td-score">4</td>
+            <td><a href="https://www.sec.gov/Archives/edgar/data/2112450/000211245026000003/0002112450-26-000003-index.htm" target="_blank" title="SEC Filing">↗</a></td>
+          </tr>
+          
+          <tr>
+            <td>2026-12-16</td>
+            <td class="td-ticker">INVZ</td>
+            <td>Innoviz Technologies Ltd.</td>
+            <td>Luski Ido</td>
+            <td>Chief Operating Officer</td>
+            <td style="text-align:right">8,300</td>
+            <td style="text-align:right">$1.84</td>
+            <td style="text-align:right" class="td-value">$15K</td>
+            <td style="text-align:right">42.2%</td>
+            <td style="text-align:right" class="td-score">3</td>
+            <td><a href="https://www.sec.gov/Archives/edgar/data/2087694/000117891326005781/0001178913-26-005781-index.htm" target="_blank" title="SEC Filing">↗</a></td>
+          </tr>
+          
+          <tr>
+            <td>2026-12-16</td>
+            <td class="td-ticker">BZUN</td>
+            <td>Baozun Inc.</td>
+            <td>Qiu Wenbin</td>
+            <td>Chief Executive Officer</td>
+            <td style="text-align:right">6,250</td>
+            <td style="text-align:right">$3.18</td>
+            <td style="text-align:right" class="td-value">$20K</td>
+            <td style="text-align:right">0.3%</td>
+            <td style="text-align:right" class="td-score">2</td>
+            <td><a href="https://www.sec.gov/Archives/edgar/data/1975717/000110465926138835/0001104659-26-138835-index.htm" target="_blank" title="SEC Filing">↗</a></td>
+          </tr>
+          
+          <tr>
+            <td>2026-12-17</td>
+            <td class="td-ticker">BZUN</td>
+            <td>Baozun Inc.</td>
+            <td>Qiu Wenbin</td>
+            <td>Chief Executive Officer</td>
+            <td style="text-align:right">6,200</td>
+            <td style="text-align:right">$3.18</td>
+            <td style="text-align:right" class="td-value">$20K</td>
+            <td style="text-align:right">0.3%</td>
+            <td style="text-align:right" class="td-score">2</td>
+            <td><a href="https://www.sec.gov/Archives/edgar/data/1975717/000110465926138835/0001104659-26-138835-index.htm" target="_blank" title="SEC Filing">↗</a></td>
+          </tr>
+          
+          <tr>
+            <td>2026-12-15</td>
+            <td class="td-ticker">ASYS</td>
+            <td>AMTECH SYSTEMS INC</td>
+            <td>Shechter Guy</td>
+            <td>President &amp; CEO</td>
+            <td style="text-align:right">2,310</td>
+            <td style="text-align:right">$12.98</td>
+            <td style="text-align:right" class="td-value">$30K</td>
+            <td style="text-align:right">43.2%</td>
+            <td style="text-align:right" class="td-score">1</td>
+            <td><a href="https://www.sec.gov/Archives/edgar/data/2136935/000213693526000010/0002136935-26-000010-index.htm" target="_blank" title="SEC Filing">↗</a></td>
+          </tr>
+          
+          <tr>
+            <td>2026-11-02</td>
+            <td class="td-ticker">VDTA</td>
+            <td>Vertical Data Inc.</td>
+            <td>Soni Deven</td>
+            <td>Chairman, President and CEO</td>
+            <td style="text-align:right">83,667</td>
+            <td style="text-align:right">$3.00</td>
+            <td style="text-align:right" class="td-value">$251K</td>
+            <td style="text-align:right">3.1%</td>
+            <td style="text-align:right" class="td-score">1</td>
+            <td><a href="https://www.sec.gov/Archives/edgar/data/2116336/000211633626000004/0002116336-26-000004-index.htm" target="_blank" title="SEC Filing">↗</a></td>
+          </tr>
+          
+          <tr>
+            <td>2026-12-16</td>
+            <td class="td-ticker">EQBK</td>
+            <td>EQUITY BANCSHARES INC</td>
+            <td>Rogerson Donald Scott</td>
+            <td>—</td>
+            <td style="text-align:right">1,500</td>
+            <td style="text-align:right">$41.41</td>
+            <td style="text-align:right" class="td-value">$62K</td>
+            <td style="text-align:right">14.8%</td>
+            <td style="text-align:right" class="td-score">0</td>
+            <td><a href="https://www.sec.gov/Archives/edgar/data/2133000/000213300026000009/0002133000-26-000009-index.htm" target="_blank" title="SEC Filing">↗</a></td>
+          </tr>
+          
+          <tr>
+            <td>2026-12-17</td>
+            <td class="td-ticker">LND</td>
+            <td>BrasilAgro - Brazilian Agricultural Real Estate Co</td>
+            <td>Elsztain Alejandro Gustavo</td>
+            <td>—</td>
+            <td style="text-align:right">13,713</td>
+            <td style="text-align:right">$2.81</td>
+            <td style="text-align:right" class="td-value">$39K</td>
+            <td style="text-align:right">1.7%</td>
+            <td style="text-align:right" class="td-score">0</td>
+            <td><a href="https://www.sec.gov/Archives/edgar/data/2119764/000211976426000063/0002119764-26-000063-index.htm" target="_blank" title="SEC Filing">↗</a></td>
+          </tr>
+          
+          <tr>
+            <td>2026-12-17</td>
+            <td class="td-ticker">LND</td>
+            <td>BrasilAgro - Brazilian Agricultural Real Estate Co</td>
+            <td>Elsztain Alejandro Gustavo</td>
+            <td>—</td>
+            <td style="text-align:right">13,413</td>
+            <td style="text-align:right">$2.81</td>
+            <td style="text-align:right" class="td-value">$38K</td>
+            <td style="text-align:right">1.7%</td>
+            <td style="text-align:right" class="td-score">0</td>
+            <td><a href="https://www.sec.gov/Archives/edgar/data/2119764/000211976426000059/0002119764-26-000059-index.htm" target="_blank" title="SEC Filing">↗</a></td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function() {
+  var sortCol = -1, sortDir = 1;
+  function sortTable(col) {
+    var tbl = document.getElementById("tx-table");
+    var thead = tbl.querySelector("thead tr");
+    var tbody = tbl.querySelector("tbody");
+    var rows = Array.from(tbody.querySelectorAll("tr"));
+    if (sortCol === col) { sortDir *= -1; } else { sortDir = -1; sortCol = col; }
+    Array.from(thead.querySelectorAll("th")).forEach(function(th, i) {
+      th.classList.remove("sort-asc", "sort-desc");
+    });
+    thead.querySelectorAll("th")[col].classList.add(sortDir === 1 ? "sort-asc" : "sort-desc");
+    rows.sort(function(a, b) {
+      var av = a.cells[col].textContent.trim().replace(/[$,%]/g, "").replace(/,/g, "");
+      var bv = b.cells[col].textContent.trim().replace(/[$,%]/g, "").replace(/,/g, "");
+      var an = parseFloat(av), bn = parseFloat(bv);
+      if (!isNaN(an) && !isNaN(bn)) return (an - bn) * sortDir;
+      return av.localeCompare(bv) * sortDir;
+    });
+    rows.forEach(function(r) { tbody.appendChild(r); });
+  }
+  window.sortTable = sortTable;
+})();
+</script>
+</body>
+</html>
